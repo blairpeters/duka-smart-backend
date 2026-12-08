@@ -69,6 +69,7 @@ def start_payment(sale):
             timeout=30,
         )
         data = response.json()
+        print('DARAJA RESPONSE:', data)
     except (requests.RequestException, ValueError) as exc:
         raise MpesaError('Could not reach M-Pesa. Try again.') from exc
     if data.get('ResponseCode') != '0':
